@@ -32,8 +32,29 @@ app.use('/api', requireAuth);
 const store = {
   rows: [], columns: [], segmentColumn: '', mode: '',
   features: [], detected: {}, kmeansResults: null,
-  latCol: null, lngCol: null,   // coordonnées géographiques
+  latCol: null, lngCol: null,
+  activeRunId: null, activeRunName: null,
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HISTORIQUE — helpers JSON
+// ─────────────────────────────────────────────────────────────────────────────
+const HISTORY_FILE = path.resolve(__dirname, 'data', 'history.json');
+
+function loadHistory() {
+  if (!fs.existsSync(HISTORY_FILE)) return [];
+  try { return JSON.parse(fs.readFileSync(HISTORY_FILE, 'utf-8')); }
+  catch { return []; }
+}
+
+function saveHistory(history) {
+  if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
+  fs.writeFileSync(HISTORY_FILE, JSON.stringify(history, null, 2), 'utf-8');
+}
+
+function makeRunId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+}
 
 // ── Détection intelligente des colonnes RFM ───────────────────────────────────
 function detectColumns(columns) {
@@ -515,6 +536,7 @@ app.get('/api/clustering/run', (req, res) => {
       store.rows = store.rows.map((r, i) => ({ ...r, segment_kmeans: results.labels[i] || 'Inconnu' }));
       store.segmentColumn = 'segment_kmeans'; store.mode = 'new';
       store.features = featParam.split(','); store.kmeansResults = results;
+      store.activeRunId = null; store.activeRunName = null;
       send('done', {
         message:       `K-Means terminé — ${results.n_clusters} clusters · Silhouette=${results.metrics.silhouette}`,
         segmentColumn: 'segment_kmeans', n_clusters: results.n_clusters,
@@ -532,6 +554,128 @@ app.get('/api/clustering/run', (req, res) => {
 
   const kv = setInterval(() => res.write(': keepalive\n\n'), 15000);
   res.on('close', () => clearInterval(kv));
+});
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 4b. HISTORIQUE DES RUNS
+// ─────────────────────────────────────────────────────────────────────────────
+
+// GET /api/history — liste des runs (sans labels pour alléger la réponse)
+app.get('/api/history', (_req, res) => {
+  const history = loadHistory();
+  const list = history.map(({ results: _r, ...summary }) => summary);
+  res.json(list);
+});
+
+// POST /api/history — sauvegarde le run courant avec un nom donné
+app.post('/api/history', (req, res) => {
+  const { name, mode } = req.body;
+  if (!name || !name.trim()) return res.status(400).json({ error: 'Le nom du run est requis.' });
+
+  const isExisting = mode === 'existing';
+
+  if (isExisting && !store.segmentColumn) {
+    return res.status(400).json({ error: 'Aucune colonne de segment configurée.' });
+  }
+  if (!isExisting && !store.kmeansResults) {
+    return res.status(400).json({ error: 'Aucun run K-Means en mémoire à sauvegarder.' });
+  }
+
+  const history = loadHistory();
+  const id = makeRunId();
+  let run;
+
+  if (isExisting) {
+    const clusterNames = [...new Set(store.rows.map(r => String(r[store.segmentColumn] ?? 'N/A').trim()))];
+    run = {
+      id,
+      name: name.trim(),
+      createdAt: new Date().toISOString(),
+      config: {
+        mode: 'existing',
+        segmentColumn: store.segmentColumn,
+        features: [],
+        n_clusters: clusterNames.length,
+      },
+      summary: {
+        silhouette: null,
+        davies_bouldin: null,
+        calinski_harabasz: null,
+        cluster_names: clusterNames,
+      },
+      results: null,
+    };
+  } else {
+    run = {
+      id,
+      name: name.trim(),
+      createdAt: new Date().toISOString(),
+      config: {
+        mode: 'new',
+        features: store.features,
+        n_clusters: store.kmeansResults.n_clusters,
+      },
+      summary: {
+        silhouette:        store.kmeansResults.metrics.silhouette,
+        davies_bouldin:    store.kmeansResults.metrics.davies_bouldin,
+        calinski_harabasz: store.kmeansResults.metrics.calinski_harabasz,
+        cluster_names:     store.kmeansResults.cluster_names,
+      },
+      results: store.kmeansResults,
+    };
+  }
+
+  history.unshift(run);
+  saveHistory(history);
+  store.activeRunId   = id;
+  store.activeRunName = run.name;
+
+  res.json({ id, name: run.name, createdAt: run.createdAt });
+});
+
+// DELETE /api/history/:id — supprime un run
+app.delete('/api/history/:id', (req, res) => {
+  const { id } = req.params;
+  const history = loadHistory();
+  const idx = history.findIndex(r => r.id === id);
+  if (idx === -1) return res.status(404).json({ error: 'Run introuvable.' });
+  history.splice(idx, 1);
+  saveHistory(history);
+  if (store.activeRunId === id) { store.activeRunId = null; store.activeRunName = null; }
+  res.json({ ok: true });
+});
+
+// POST /api/history/:id/activate — charge un run dans le store
+app.post('/api/history/:id/activate', (req, res) => {
+  const { id } = req.params;
+  const history = loadHistory();
+  const run = history.find(r => r.id === id);
+  if (!run) return res.status(404).json({ error: 'Run introuvable.' });
+
+  if (run.config?.mode === 'existing') {
+    store.segmentColumn = run.config.segmentColumn;
+    store.mode          = 'existing';
+    store.kmeansResults = null;
+    store.features      = [];
+    store.activeRunId   = id;
+    store.activeRunName = run.name;
+    return res.json({ ok: true, mismatch: false, name: run.name, n_clusters: run.config.n_clusters });
+  }
+
+  const labels = run.results?.labels;
+  if (!labels || !Array.isArray(labels)) return res.status(400).json({ error: 'Labels manquants dans ce run.' });
+
+  const mismatch = store.rows.length !== labels.length;
+
+  store.rows = store.rows.map((r, i) => ({ ...r, segment_kmeans: labels[i] || 'Inconnu' }));
+  store.segmentColumn  = 'segment_kmeans';
+  store.mode           = 'new';
+  store.features       = run.config.features || [];
+  store.kmeansResults  = run.results;
+  store.activeRunId    = id;
+  store.activeRunName  = run.name;
+
+  res.json({ ok: true, mismatch, name: run.name, n_clusters: run.config.n_clusters });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -607,7 +751,7 @@ app.get('/api/analytics/global', (_req, res) => {
     sample50.filter(r => !isNaN(parseFloat(r[col]))).length >= 25
   );
 
-  res.json({ kpis, segments, scatter, detected, segmentColumn: segCol, columns, numericColumns, latCol: store.latCol, lngCol: store.lngCol });
+  res.json({ kpis, segments, scatter, detected, segmentColumn: segCol, columns, numericColumns, latCol: store.latCol, lngCol: store.lngCol, activeRunId: store.activeRunId, activeRunName: store.activeRunName });
 });
 
 // ─────────────────────────────────────────────────────────────────────────────

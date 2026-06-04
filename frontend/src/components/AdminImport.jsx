@@ -1,24 +1,24 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import api from '../api';
 import ClusteringConfig from './ClusteringConfig';
 import DataTable from './DataTable';
 
 const card = {
-  background: 'rgba(6,14,36,0.9)',
+  background: 'var(--bg-card-solid)',
   border: '1px solid rgba(44,123,229,0.15)',
   borderRadius: '16px',
   backdropFilter: 'blur(12px)',
-  boxShadow: '0 4px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(27,75,154,0.08)',
+  boxShadow: 'var(--shadow-card)',
 };
 const inputBase = {
-  padding: '9px 14px', background: 'rgba(27,75,154,0.08)',
+  padding: '9px 14px', background: 'var(--bg-input)',
   border: '1px solid rgba(44,123,229,0.2)', borderRadius: '8px',
-  color: '#e2e8f0', fontSize: '13px', fontFamily: 'inherit',
+  color: 'var(--tx-sub)', fontSize: '13px', fontFamily: 'inherit',
   outline: 'none', transition: 'border-color 0.2s', width: '100%', boxSizing: 'border-box',
 };
 const labelStyle = {
   fontSize: '11px', fontWeight: '600', letterSpacing: '0.8px',
-  color: '#607CA8', textTransform: 'uppercase', marginBottom: '6px', display: 'block',
+  color: 'var(--tx-dim)', textTransform: 'uppercase', marginBottom: '6px', display: 'block',
 };
 
 function Field({ label, name, value, onChange, placeholder, type='text' }) {
@@ -55,7 +55,7 @@ function Btn({ onClick, disabled, loading, children, variant='primary', size='md
       padding: size==='sm'?'7px 14px':'11px 20px',
       background: disabled?'rgba(44,123,229,0.06)':colors[variant]||colors.primary,
       border: variant==='ghost'?'1px solid rgba(44,123,229,0.15)':'none',
-      borderRadius:'9px', color: disabled?'#4A6A96':variant==='ghost'?'#607CA8':'white',
+      borderRadius:'9px', color: disabled?'var(--tx-faint)':variant==='ghost'?'var(--tx-dim)':'white',
       fontFamily:'inherit', fontSize:size==='sm'?'12px':'13px', fontWeight:'600',
       cursor:disabled?'not-allowed':'pointer', transition:'all 0.2s',
       display:'flex', alignItems:'center', gap:'7px', whiteSpace:'nowrap',
@@ -81,10 +81,10 @@ function Stepper({ step, steps }) {
               background: step>s.n?'#10b981':step===s.n?'linear-gradient(135deg,#E87722,#D4620D)':'rgba(44,123,229,0.08)',
               border: step>=s.n?'none':'1px solid rgba(44,123,229,0.15)',
               display:'flex', alignItems:'center', justifyContent:'center',
-              fontSize:'10px', fontWeight:'700', color:step>=s.n?'white':'#4A6A96' }}>
+              fontSize:'10px', fontWeight:'700', color:step>=s.n?'white':'var(--tx-faint)' }}>
               {step>s.n?'✓':s.n}
             </div>
-            <span style={{ fontSize:'12px', color:step===s.n?'#FFA94D':step>s.n?'#6ee7b7':'#4A6A96', fontWeight:step===s.n?'600':'400', whiteSpace:'nowrap' }}>{s.label}</span>
+            <span style={{ fontSize:'12px', color:step===s.n?'#FFA94D':step>s.n?'#6ee7b7':'var(--tx-faint)', fontWeight:step===s.n?'600':'400', whiteSpace:'nowrap' }}>{s.label}</span>
           </div>
           {i<steps.length-1 && <div style={{ flex:1, height:'1px', margin:'0 10px', background:step>s.n?'rgba(16,185,129,0.4)':'rgba(44,123,229,0.1)', transition:'background 0.3s' }} />}
         </div>
@@ -167,13 +167,13 @@ function PgConnector({ onLoaded }) {
         <div style={{ animation:'fadeSlideUp 0.3s ease both' }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'14px', flexWrap:'wrap', gap:'8px' }}>
             <div>
-              <p style={{ fontSize:'13px', fontWeight:'600', color:'#f0f4ff', marginBottom:'2px' }}>{tables.length} table{tables.length>1?'s':''} disponible{tables.length>1?'s':''}</p>
-              <p style={{ fontSize:'11px', color:'#607CA8' }}>{form.database} · {form.host}</p>
+              <p style={{ fontSize:'13px', fontWeight:'600', color:'var(--tx)', marginBottom:'2px' }}>{tables.length} table{tables.length>1?'s':''} disponible{tables.length>1?'s':''}</p>
+              <p style={{ fontSize:'11px', color:'var(--tx-dim)' }}>{form.database} · {form.host}</p>
             </div>
             <Btn variant='ghost' size='sm' onClick={()=>{setStep(1);setMsg(null);}}>← Modifier</Btn>
           </div>
           <div style={{ position:'relative', marginBottom:'12px' }}>
-            <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'#4A6A96', pointerEvents:'none' }}>🔍</span>
+            <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'var(--tx-faint)', pointerEvents:'none' }}>🔍</span>
             <input type="text" placeholder="Rechercher une table…" value={search} onChange={e=>setSearch(e.target.value)}
               style={{ ...inputBase, paddingLeft:'30px' }}
               onFocus={e=>e.target.style.borderColor='#E87722'}
@@ -181,19 +181,19 @@ function PgConnector({ onLoaded }) {
             />
           </div>
           <div style={{ maxHeight:'280px', overflowY:'auto', display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))', gap:'8px' }}>
-            {filtered.length===0 && <p style={{ color:'#4A6A96', fontSize:'12px', gridColumn:'1/-1', padding:'20px', textAlign:'center' }}>Aucune table</p>}
+            {filtered.length===0 && <p style={{ color:'var(--tx-faint)', fontSize:'12px', gridColumn:'1/-1', padding:'20px', textAlign:'center' }}>Aucune table</p>}
             {filtered.map(t=>(
               <button key={t.full} onClick={()=>handlePreview(t.full)} disabled={loading}
-                style={{ padding:'11px 14px', textAlign:'left', background:'rgba(27,75,154,0.06)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'10px', cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s', color:'inherit' }}
+                style={{ padding:'11px 14px', textAlign:'left', background:'var(--bg-input-faint)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'10px', cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s', color:'inherit' }}
                 onMouseEnter={e=>{e.currentTarget.style.background='rgba(232,119,34,0.08)';e.currentTarget.style.borderColor='rgba(232,119,34,0.3)';}}
-                onMouseLeave={e=>{e.currentTarget.style.background='rgba(27,75,154,0.06)';e.currentTarget.style.borderColor='rgba(44,123,229,0.12)';}}>
-                <p style={{ fontSize:'12px', fontWeight:'600', color:'#e2e8f0', fontFamily:'monospace', marginBottom:'2px' }}>{t.name}</p>
-                <p style={{ fontSize:'10px', color:'#4A6A96' }}>{t.schema} · {t.size}</p>
+                onMouseLeave={e=>{e.currentTarget.style.background='var(--bg-input-faint)';e.currentTarget.style.borderColor='rgba(44,123,229,0.12)';}}>
+                <p style={{ fontSize:'12px', fontWeight:'600', color:'var(--tx-sub)', fontFamily:'monospace', marginBottom:'2px' }}>{t.name}</p>
+                <p style={{ fontSize:'10px', color:'var(--tx-faint)' }}>{t.schema} · {t.size}</p>
               </button>
             ))}
           </div>
           {msg && <div style={{ marginTop:'10px' }}><Alert type={msg.type} text={msg.text} /></div>}
-          {loading && <p style={{ fontSize:'12px', color:'#607CA8', marginTop:'8px' }}>Chargement aperçu…</p>}
+          {loading && <p style={{ fontSize:'12px', color:'var(--tx-dim)', marginTop:'8px' }}>Chargement aperçu…</p>}
         </div>
       )}
 
@@ -261,10 +261,10 @@ function DatabricksConnector({ onLoaded }) {
       {step===1 && (
         <div style={{ animation:'fadeSlideUp 0.3s ease both' }}>
           {/* Aide Databricks */}
-          <div style={{ padding:'10px 14px', background:'rgba(44,123,229,0.06)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'8px', marginBottom:'16px', fontSize:'12px', color:'#607CA8', lineHeight:'1.6' }}>
+          <div style={{ padding:'10px 14px', background:'rgba(44,123,229,0.06)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'8px', marginBottom:'16px', fontSize:'12px', color:'var(--tx-dim)', lineHeight:'1.6' }}>
             <strong style={{ color:'#2C7BE5' }}>Databricks SQL Warehouse</strong><br/>
-            Hostname : <code style={{ fontFamily:'monospace', color:'#e2e8f0' }}>adb-xxxx.azuredatabricks.net</code><br/>
-            HTTP Path : <code style={{ fontFamily:'monospace', color:'#e2e8f0' }}>/sql/1.0/warehouses/xxxx</code><br/>
+            Hostname : <code style={{ fontFamily:'monospace', color:'var(--tx-sub)' }}>adb-xxxx.azuredatabricks.net</code><br/>
+            HTTP Path : <code style={{ fontFamily:'monospace', color:'var(--tx-sub)' }}>/sql/1.0/warehouses/xxxx</code><br/>
             Token : votre Personal Access Token Databricks
           </div>
           <div style={{ display:'grid', gridTemplateColumns:'1fr', gap:'12px', marginBottom:'12px' }}>
@@ -287,13 +287,13 @@ function DatabricksConnector({ onLoaded }) {
         <div style={{ animation:'fadeSlideUp 0.3s ease both' }}>
           <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'14px', flexWrap:'wrap', gap:'8px' }}>
             <div>
-              <p style={{ fontSize:'13px', fontWeight:'600', color:'#f0f4ff', marginBottom:'2px' }}>{tables.length} table{tables.length>1?'s':''} disponible{tables.length>1?'s':''}</p>
-              <p style={{ fontSize:'11px', color:'#607CA8' }}>{form.catalog||'hive_metastore'} · {form.hostname}</p>
+              <p style={{ fontSize:'13px', fontWeight:'600', color:'var(--tx)', marginBottom:'2px' }}>{tables.length} table{tables.length>1?'s':''} disponible{tables.length>1?'s':''}</p>
+              <p style={{ fontSize:'11px', color:'var(--tx-dim)' }}>{form.catalog||'hive_metastore'} · {form.hostname}</p>
             </div>
             <Btn variant='ghost' size='sm' onClick={()=>{setStep(1);setMsg(null);}}>← Modifier</Btn>
           </div>
           <div style={{ position:'relative', marginBottom:'12px' }}>
-            <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'#4A6A96', pointerEvents:'none' }}>🔍</span>
+            <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'var(--tx-faint)', pointerEvents:'none' }}>🔍</span>
             <input type="text" placeholder="Rechercher une table…" value={search} onChange={e=>setSearch(e.target.value)}
               style={{ ...inputBase, paddingLeft:'30px' }}
               onFocus={e=>e.target.style.borderColor='#E87722'}
@@ -301,19 +301,19 @@ function DatabricksConnector({ onLoaded }) {
             />
           </div>
           <div style={{ maxHeight:'280px', overflowY:'auto', display:'grid', gridTemplateColumns:'repeat(auto-fill,minmax(190px,1fr))', gap:'8px' }}>
-            {filtered.length===0 && <p style={{ color:'#4A6A96', fontSize:'12px', gridColumn:'1/-1', padding:'20px', textAlign:'center' }}>Aucune table</p>}
+            {filtered.length===0 && <p style={{ color:'var(--tx-faint)', fontSize:'12px', gridColumn:'1/-1', padding:'20px', textAlign:'center' }}>Aucune table</p>}
             {filtered.map(t=>(
               <button key={t.full} onClick={()=>handlePreview(t.full)} disabled={loading}
-                style={{ padding:'11px 14px', textAlign:'left', background:'rgba(27,75,154,0.06)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'10px', cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s', color:'inherit' }}
+                style={{ padding:'11px 14px', textAlign:'left', background:'var(--bg-input-faint)', border:'1px solid rgba(44,123,229,0.12)', borderRadius:'10px', cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s', color:'inherit' }}
                 onMouseEnter={e=>{e.currentTarget.style.background='rgba(232,119,34,0.08)';e.currentTarget.style.borderColor='rgba(232,119,34,0.3)';}}
-                onMouseLeave={e=>{e.currentTarget.style.background='rgba(27,75,154,0.06)';e.currentTarget.style.borderColor='rgba(44,123,229,0.12)';}}>
-                <p style={{ fontSize:'12px', fontWeight:'600', color:'#e2e8f0', fontFamily:'monospace', marginBottom:'2px' }}>{t.name}</p>
-                <p style={{ fontSize:'10px', color:'#4A6A96' }}>{t.schema}</p>
+                onMouseLeave={e=>{e.currentTarget.style.background='var(--bg-input-faint)';e.currentTarget.style.borderColor='rgba(44,123,229,0.12)';}}>
+                <p style={{ fontSize:'12px', fontWeight:'600', color:'var(--tx-sub)', fontFamily:'monospace', marginBottom:'2px' }}>{t.name}</p>
+                <p style={{ fontSize:'10px', color:'var(--tx-faint)' }}>{t.schema}</p>
               </button>
             ))}
           </div>
           {msg && <div style={{ marginTop:'10px' }}><Alert type={msg.type} text={msg.text} /></div>}
-          {loading && <p style={{ fontSize:'12px', color:'#607CA8', marginTop:'8px' }}>Chargement aperçu…</p>}
+          {loading && <p style={{ fontSize:'12px', color:'var(--tx-dim)', marginTop:'8px' }}>Chargement aperçu…</p>}
         </div>
       )}
 
@@ -340,8 +340,8 @@ function TablePreviewAndLoad({ tableName, tableInfo, rowLimit, setRowLimit, load
     <div style={{ animation:'fadeSlideUp 0.3s ease both' }}>
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:'14px', flexWrap:'wrap', gap:'8px' }}>
         <div>
-          <p style={{ fontSize:'13px', fontWeight:'600', color:'#f0f4ff', fontFamily:'monospace', marginBottom:'2px' }}>{tableName}</p>
-          <p style={{ fontSize:'11px', color:'#607CA8' }}>{tableInfo.totalRows?.toLocaleString('fr-FR')} lignes · {tableInfo.columns?.length} colonnes</p>
+          <p style={{ fontSize:'13px', fontWeight:'600', color:'var(--tx)', fontFamily:'monospace', marginBottom:'2px' }}>{tableName}</p>
+          <p style={{ fontSize:'11px', color:'var(--tx-dim)' }}>{tableInfo.totalRows?.toLocaleString('fr-FR')} lignes · {tableInfo.columns?.length} colonnes</p>
         </div>
         <Btn variant='ghost' size='sm' onClick={onBack}>← Autre table</Btn>
       </div>
@@ -351,9 +351,9 @@ function TablePreviewAndLoad({ tableName, tableInfo, rowLimit, setRowLimit, load
         <p style={{ ...labelStyle, marginBottom:'8px' }}>Colonnes</p>
         <div style={{ display:'flex', flexWrap:'wrap', gap:'6px' }}>
           {(tableInfo.columnInfo||tableInfo.columns.map(c=>({name:c,type:'?'}))).map(c=>(
-            <div key={c.name} style={{ padding:'4px 10px', borderRadius:'6px', background:'rgba(27,75,154,0.08)', border:'1px solid rgba(44,123,229,0.15)', display:'flex', alignItems:'center', gap:'6px' }}>
-              <span style={{ fontSize:'11.5px', color:'#e2e8f0', fontFamily:'monospace' }}>{c.name}</span>
-              {c.type && <span style={{ fontSize:'10px', color:'#4A6A96', background:'rgba(44,123,229,0.1)', padding:'1px 6px', borderRadius:'4px' }}>{c.type}</span>}
+            <div key={c.name} style={{ padding:'4px 10px', borderRadius:'6px', background:'var(--bg-input)', border:'1px solid rgba(44,123,229,0.15)', display:'flex', alignItems:'center', gap:'6px' }}>
+              <span style={{ fontSize:'11.5px', color:'var(--tx-sub)', fontFamily:'monospace' }}>{c.name}</span>
+              {c.type && <span style={{ fontSize:'10px', color:'var(--tx-faint)', background:'rgba(44,123,229,0.1)', padding:'1px 6px', borderRadius:'4px' }}>{c.type}</span>}
             </div>
           ))}
         </div>
@@ -444,8 +444,8 @@ function AdminImport({ onImportComplete, onDataReady }) {
           <div style={{ display:'flex', alignItems:'center', gap:'12px', marginBottom:'22px' }}>
             <div style={{ width:'28px', height:'28px', borderRadius:'8px', background:'linear-gradient(135deg,#E87722,#D4620D)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:'700', color:'white', flexShrink:0 }}>1</div>
             <div>
-              <h2 style={{ fontSize:'17px', fontWeight:'700', color:'#f0f4ff', letterSpacing:'-0.3px' }}>Source de Données</h2>
-              <p style={{ fontSize:'12px', color:'#607CA8' }}>Fichier local, PostgreSQL ou Databricks</p>
+              <h2 style={{ fontSize:'17px', fontWeight:'700', color:'var(--tx)', letterSpacing:'-0.3px' }}>Source de Données</h2>
+              <p style={{ fontSize:'12px', color:'var(--tx-dim)' }}>Fichier local, PostgreSQL ou Databricks</p>
             </div>
           </div>
 
@@ -454,9 +454,9 @@ function AdminImport({ onImportComplete, onDataReady }) {
             {TABS.map(tab=>(
               <button key={tab.id} onClick={()=>setSourceType(tab.id)} style={{
                 flex:1, padding:'11px 12px',
-                background:sourceType===tab.id?'rgba(232,119,34,0.12)':'rgba(27,75,154,0.04)',
+                background:sourceType===tab.id?'rgba(232,119,34,0.12)':'var(--bg-input-faint)',
                 border:sourceType===tab.id?'1px solid rgba(232,119,34,0.4)':'1px solid rgba(44,123,229,0.1)',
-                borderRadius:'10px', color:sourceType===tab.id?'#FFA94D':'#607CA8',
+                borderRadius:'10px', color:sourceType===tab.id?'#FFA94D':'var(--tx-dim)',
                 fontFamily:'inherit', fontSize:'13px', fontWeight:'600',
                 cursor:'pointer', transition:'all 0.2s',
                 display:'flex', alignItems:'center', justifyContent:'center', gap:'7px',
@@ -474,20 +474,20 @@ function AdminImport({ onImportComplete, onDataReady }) {
                 onDragLeave={()=>setDragOver(false)}
                 onDrop={e=>{e.preventDefault();setDragOver(false);const f=e.dataTransfer.files[0];if(f)setFile(f);}}
                 onClick={()=>document.getElementById('fileInput').click()}
-                style={{ border:`2px dashed ${dragOver?'#E87722':file?'#10b981':'rgba(44,123,229,0.2)'}`, borderRadius:'12px', padding:'30px 24px', textAlign:'center', cursor:'pointer', background:dragOver?'rgba(232,119,34,0.04)':file?'rgba(16,185,129,0.04)':'rgba(27,75,154,0.03)', transition:'all 0.2s', marginBottom:'14px' }}
+                style={{ border:`2px dashed ${dragOver?'#E87722':file?'#10b981':'rgba(44,123,229,0.2)'}`, borderRadius:'12px', padding:'30px 24px', textAlign:'center', cursor:'pointer', background:dragOver?'rgba(232,119,34,0.04)':file?'rgba(16,185,129,0.04)':'var(--bg-table-alt)', transition:'all 0.2s', marginBottom:'14px' }}
               >
                 <input id="fileInput" type="file" accept=".csv,.txt,.xlsx" style={{ display:'none' }} onChange={e=>setFile(e.target.files[0])} />
                 <div style={{ fontSize:'24px', marginBottom:'8px' }}>{file?'✅':'📂'}</div>
                 {file
-                  ? <><p style={{ color:'#10b981', fontWeight:'600', fontSize:'13px' }}>{file.name}</p><p style={{ color:'#607CA8', fontSize:'11px', marginTop:'3px' }}>{(file.size/1024).toFixed(1)} KB · Cliquez pour changer</p></>
-                  : <><p style={{ color:'#607CA8', fontSize:'13px', fontWeight:'500' }}>Glissez un fichier ou cliquez pour parcourir</p><p style={{ color:'#2E4A72', fontSize:'11px', marginTop:'4px' }}>CSV · TXT · XLSX</p></>
+                  ? <><p style={{ color:'#10b981', fontWeight:'600', fontSize:'13px' }}>{file.name}</p><p style={{ color:'var(--tx-dim)', fontSize:'11px', marginTop:'3px' }}>{(file.size/1024).toFixed(1)} KB · Cliquez pour changer</p></>
+                  : <><p style={{ color:'var(--tx-dim)', fontSize:'13px', fontWeight:'500' }}>Glissez un fichier ou cliquez pour parcourir</p><p style={{ color:'var(--tx-ghost)', fontSize:'11px', marginTop:'4px' }}>CSV · TXT · XLSX</p></>
                 }
               </div>
               {file && (file.name.endsWith('.csv')||file.name.endsWith('.txt')) && (
                 <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'14px' }}>
                   <span style={labelStyle}>Séparateur</span>
                   {[';',',','|','\t'].map(s=>(
-                    <button key={s} onClick={()=>setSeparator(s)} style={{ padding:'5px 12px', borderRadius:'7px', border:`1px solid ${separator===s?'rgba(232,119,34,0.5)':'rgba(44,123,229,0.1)'}`, background:separator===s?'rgba(232,119,34,0.1)':'transparent', color:separator===s?'#FFA94D':'#607CA8', fontFamily:'monospace', fontSize:'13px', cursor:'pointer' }}>
+                    <button key={s} onClick={()=>setSeparator(s)} style={{ padding:'5px 12px', borderRadius:'7px', border:`1px solid ${separator===s?'rgba(232,119,34,0.5)':'rgba(44,123,229,0.1)'}`, background:separator===s?'rgba(232,119,34,0.1)':'transparent', color:separator===s?'#FFA94D':'var(--tx-dim)', fontFamily:'monospace', fontSize:'13px', cursor:'pointer' }}>
                       {s==='\t'?'TAB':s}
                     </button>
                   ))}
@@ -510,10 +510,10 @@ function AdminImport({ onImportComplete, onDataReady }) {
             <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'14px', flexWrap:'wrap', gap:'10px' }}>
               <div>
                 <div style={{ display:'flex', alignItems:'center', gap:'8px', marginBottom:'3px' }}>
-                  <h3 style={{ fontSize:'15px', fontWeight:'700', color:'#f0f4ff' }}>Données chargées</h3>
+                  <h3 style={{ fontSize:'15px', fontWeight:'700', color:'var(--tx)' }}>Données chargées</h3>
                   <span style={{ fontSize:'10px', padding:'2px 9px', borderRadius:'20px', background:'rgba(16,185,129,0.1)', border:'1px solid rgba(16,185,129,0.2)', color:'#6ee7b7', fontWeight:'600' }}>PRÊT</span>
                 </div>
-                <p style={{ fontSize:'11.5px', color:'#607CA8' }}>{allRows.length.toLocaleString('fr-FR')} lignes · {columns.length} colonnes</p>
+                <p style={{ fontSize:'11.5px', color:'var(--tx-dim)' }}>{allRows.length.toLocaleString('fr-FR')} lignes · {columns.length} colonnes</p>
               </div>
               <button onClick={()=>setIsValidated(true)} style={{ padding:'10px 20px', background:'linear-gradient(135deg,#2C7BE5,#1A6BC5)', border:'none', borderRadius:'10px', color:'white', fontFamily:'inherit', fontSize:'13px', fontWeight:'600', cursor:'pointer', boxShadow:'0 4px 16px rgba(44,123,229,0.25)', transition:'all 0.2s', display:'flex', alignItems:'center', gap:'7px' }}
                 onMouseEnter={e=>e.currentTarget.style.transform='translateY(-1px)'}
@@ -527,11 +527,11 @@ function AdminImport({ onImportComplete, onDataReady }) {
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
         @keyframes fadeSlideUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-        input::placeholder{color:#2E4A72}
-        select option{background:#060E22;color:#e2e8f0}
+        input::placeholder{color:var(--tx-ghost)}
+        select option{background:var(--bg-alt);color:var(--tx-sub)}
         ::-webkit-scrollbar{width:5px;height:5px}
         ::-webkit-scrollbar-track{background:transparent}
-        ::-webkit-scrollbar-thumb{background:#0E1F3E;border-radius:3px}
+        ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:3px}
       `}</style>
     </div>
   );

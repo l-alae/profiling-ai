@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 
 const ORANGE = '#E87722';
 
@@ -100,7 +100,7 @@ function ExportButton({ label = 'Exporter', showLabel = true, size = 'md' }) {
             top: 'calc(100% + 6px)',
             right: 0,
             zIndex: 99,
-            background: 'rgba(4,9,26,0.98)',
+            background: 'var(--bg-tooltip)',
             border: '1px solid rgba(44,123,229,0.25)',
             borderRadius: '12px',
             padding: '6px',
@@ -117,7 +117,7 @@ function ExportButton({ label = 'Exporter', showLabel = true, size = 'md' }) {
                 width: '100%', padding: '10px 14px',
                 background: 'transparent',
                 border: 'none', borderRadius: '8px',
-                color: loadingCsv ? '#4A6A96' : '#e2e8f0',
+                color: loadingCsv ? 'var(--tx-faint)' : 'var(--tx-sub)',
                 fontFamily: 'inherit', fontSize: '13px',
                 cursor: loadingCsv ? 'default' : 'pointer',
                 display: 'flex', alignItems: 'center', gap: '10px',
@@ -128,14 +128,14 @@ function ExportButton({ label = 'Exporter', showLabel = true, size = 'md' }) {
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
             >
               {loadingCsv
-                ? <span style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.2)', borderTopColor: '#e2e8f0', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
+                ? <span style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.2)', borderTopColor: 'var(--tx-sub)', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
                 : <span style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(16,185,129,0.15)', border: '1px solid rgba(16,185,129,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', flexShrink: 0 }}>CSV</span>
               }
               <div>
-                <p style={{ fontSize: '13px', fontWeight: '600', color: '#e2e8f0', margin: 0 }}>
+                <p style={{ fontSize: '13px', fontWeight: '600', color: 'var(--tx-sub)', margin: 0 }}>
                   {loadingCsv ? 'Génération…' : 'Exporter en CSV'}
                 </p>
-                <p style={{ fontSize: '11px', color: '#4A6A96', margin: 0 }}>
+                <p style={{ fontSize: '11px', color: 'var(--tx-faint)', margin: 0 }}>
                   Compatible Excel, Google Sheets
                 </p>
               </div>
@@ -151,7 +151,7 @@ function ExportButton({ label = 'Exporter', showLabel = true, size = 'md' }) {
                 width: '100%', padding: '10px 14px',
                 background: 'transparent',
                 border: 'none', borderRadius: '8px',
-                color: loadingXlsx ? '#4A6A96' : '#e2e8f0',
+                color: loadingXlsx ? 'var(--tx-faint)' : 'var(--tx-sub)',
                 fontFamily: 'inherit', fontSize: '13px',
                 cursor: loadingXlsx ? 'default' : 'pointer',
                 display: 'flex', alignItems: 'center', gap: '10px',
@@ -162,14 +162,14 @@ function ExportButton({ label = 'Exporter', showLabel = true, size = 'md' }) {
               onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; }}
             >
               {loadingXlsx
-                ? <span style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.2)', borderTopColor: '#e2e8f0', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
+                ? <span style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.2)', borderTopColor: 'var(--tx-sub)', borderRadius: '50%', display: 'inline-block', animation: 'spin 0.7s linear infinite', flexShrink: 0 }} />
                 : <span style={{ width: '28px', height: '28px', borderRadius: '6px', background: 'rgba(44,123,229,0.15)', border: '1px solid rgba(44,123,229,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: '700', color: '#2C7BE5', flexShrink: 0 }}>XLS</span>
               }
               <div>
-                <p style={{ fontSize: '13px', fontWeight: '600', color: '#e2e8f0', margin: 0 }}>
+                <p style={{ fontSize: '13px', fontWeight: '600', color: 'var(--tx-sub)', margin: 0 }}>
                   {loadingXlsx ? 'Génération…' : 'Exporter en Excel'}
                 </p>
-                <p style={{ fontSize: '11px', color: '#4A6A96', margin: 0 }}>
+                <p style={{ fontSize: '11px', color: 'var(--tx-faint)', margin: 0 }}>
                   3 feuilles : données · stats · métriques
                 </p>
               </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+﻿import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import api from '../api';
 
 const PAGE_SIZE_OPTIONS = [50, 100, 200, 500];
@@ -95,7 +95,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
     padding: compact ? '6px 10px' : '9px 12px',
     borderBottom: '1px solid rgba(44,123,229,0.06)',
     fontSize: compact ? '11.5px' : '12.5px',
-    color: '#e2e8f0',
+    color: 'var(--tx-sub)',
     whiteSpace: 'nowrap',
     overflow: 'hidden',
     textOverflow: 'ellipsis',
@@ -108,7 +108,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
       <div style={{ display:'flex', gap:'8px', marginBottom:'10px', flexWrap:'wrap', alignItems:'center' }}>
         {/* Search global */}
         <div style={{ position:'relative', flex:'1', minWidth:'180px' }}>
-          <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'#4A6A96', pointerEvents:'none' }}>🔍</span>
+          <span style={{ position:'absolute', left:'10px', top:'50%', transform:'translateY(-50%)', fontSize:'12px', color:'var(--tx-faint)', pointerEvents:'none' }}>🔍</span>
           <input
             type="text" placeholder="Recherche globale…" value={search}
             onChange={e => handleSearch(e.target.value)}
@@ -142,7 +142,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
         {/* Info */}
         <div style={{ display:'flex', alignItems:'center', gap:'6px', marginLeft:'auto' }}>
           {loading && <div style={{ width:'14px', height:'14px', border:'2px solid rgba(232,119,34,0.2)', borderTopColor:'#E87722', borderRadius:'50%', animation:'spin 0.7s linear infinite', flexShrink:0 }}/>}
-          <span style={{ fontSize:'11px', color:'#4A6A96', whiteSpace:'nowrap' }}>
+          <span style={{ fontSize:'11px', color:'var(--tx-faint)', whiteSpace:'nowrap' }}>
             {total.toLocaleString('fr-FR')} ligne{total > 1 ? 's' : ''}
             {!serverMode && allRows.length > 0 && total < allRows.length && ` / ${allRows.length.toLocaleString('fr-FR')}`}
           </span>
@@ -152,37 +152,37 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
       {/* ── Table ─────────────────────────────────────────────────────────── */}
       <div style={{ overflowX:'auto', overflowY:'auto', maxHeight: compact ? '300px' : '460px', borderRadius:'10px', border:'1px solid rgba(44,123,229,0.1)' }}>
         <table style={{ width:'100%', borderCollapse:'collapse', fontSize: compact?'11.5px':'12.5px' }}>
-          <thead style={{ position:'sticky', top:0, zIndex:10, background:'rgba(4,9,26,0.97)', backdropFilter:'blur(8px)' }}>
+          <thead style={{ position:'sticky', top:0, zIndex:10, background:'var(--bg-tooltip)', backdropFilter:'blur(8px)' }}>
             <tr>
               {visibleCols.map(col => (
                 <th key={col} onClick={() => { handleSort(col); }}
-                  style={{ ...cell, color:'#607CA8', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px', cursor:'pointer', background:'transparent', textAlign:'left', userSelect:'none', transition:'color 0.15s', whiteSpace:'nowrap' }}
+                  style={{ ...cell, color:'var(--tx-dim)', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px', cursor:'pointer', background:'transparent', textAlign:'left', userSelect:'none', transition:'color 0.15s', whiteSpace:'nowrap' }}
                   onMouseEnter={e => e.currentTarget.style.color='#FFA94D'}
-                  onMouseLeave={e => e.currentTarget.style.color='#607CA8'}
+                  onMouseLeave={e => e.currentTarget.style.color='var(--tx-dim)'}
                 >
                   {col}
                   {sortCol === col && <span style={{ marginLeft:'4px', color:'#E87722', fontSize:'10px' }}>{sortDir==='asc'?'▲':'▼'}</span>}
                 </th>
               ))}
-              {hasMore && <th style={{ ...cell, color:'#2E4A72', fontSize:'10px' }}>+{columns.length - 20} col.</th>}
+              {hasMore && <th style={{ ...cell, color:'var(--tx-ghost)', fontSize:'10px' }}>+{columns.length - 20} col.</th>}
             </tr>
           </thead>
           <tbody>
             {displayRows.length === 0 && !loading && (
-              <tr><td colSpan={visibleCols.length + (hasMore?1:0)} style={{ ...cell, textAlign:'center', color:'#2E4A72', padding:'24px' }}>Aucune donnée</td></tr>
+              <tr><td colSpan={visibleCols.length + (hasMore?1:0)} style={{ ...cell, textAlign:'center', color:'var(--tx-ghost)', padding:'24px' }}>Aucune donnée</td></tr>
             )}
             {displayRows.map((row, i) => (
               <tr key={i}
-                style={{ background: i%2===0?'transparent':'rgba(27,75,154,0.03)', transition:'background 0.1s' }}
+                style={{ background: i%2===0?'transparent':'var(--bg-table-alt)', transition:'background 0.1s' }}
                 onMouseEnter={e => e.currentTarget.style.background='rgba(232,119,34,0.05)'}
-                onMouseLeave={e => e.currentTarget.style.background=i%2===0?'transparent':'rgba(27,75,154,0.03)'}
+                onMouseLeave={e => e.currentTarget.style.background=i%2===0?'transparent':'var(--bg-table-alt)'}
               >
                 {visibleCols.map(col => (
                   <td key={col} style={cell} title={String(row[col] ?? '')}>
                     {String(row[col] ?? '')}
                   </td>
                 ))}
-                {hasMore && <td style={{ ...cell, color:'#2E4A72' }}>…</td>}
+                {hasMore && <td style={{ ...cell, color:'var(--tx-ghost)' }}>…</td>}
               </tr>
             ))}
           </tbody>
@@ -206,7 +206,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
               <button key={pg} onClick={() => setPage(pg)} style={{
                 width:'30px', height:'30px', borderRadius:'7px', border:'none',
                 background: pg===page ? 'linear-gradient(135deg,#E87722,#D4620D)' : 'rgba(44,123,229,0.08)',
-                color: pg===page ? 'white' : '#607CA8',
+                color: pg===page ? 'white' : 'var(--tx-dim)',
                 fontSize:'12px', fontWeight: pg===page?'700':'400',
                 cursor:'pointer', transition:'all 0.15s', fontFamily:'inherit',
               }}>{pg + 1}</button>
@@ -216,7 +216,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
           <PagBtn onClick={()=>setPage(p=>Math.min(totalPages-1,p+1))} disabled={page===totalPages-1} label="›" />
           <PagBtn onClick={()=>setPage(totalPages-1)} disabled={page===totalPages-1} label="»" />
 
-          <span style={{ fontSize:'11px', color:'#4A6A96', marginLeft:'8px' }}>
+          <span style={{ fontSize:'11px', color:'var(--tx-faint)', marginLeft:'8px' }}>
             Page {page+1} / {totalPages.toLocaleString('fr-FR')}
           </span>
         </div>
@@ -224,7 +224,7 @@ function DataTable({ columns = [], allRows = [], compact = false, serverMode = f
 
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
-        select option{background:#060E22;color:#e2e8f0}
+        select option{background:var(--bg-alt);color:var(--tx-sub)}
       `}</style>
     </div>
   );
@@ -236,7 +236,7 @@ function PagBtn({ onClick, disabled, label }) {
       width:'30px', height:'30px', borderRadius:'7px',
       border:'1px solid rgba(44,123,229,0.12)',
       background: disabled ? 'transparent' : 'rgba(44,123,229,0.08)',
-      color: disabled ? '#162140' : '#607CA8',
+      color: disabled ? 'var(--tx-ghost-deep)' : 'var(--tx-dim)',
       fontSize:'14px', cursor: disabled?'default':'pointer',
       transition:'all 0.15s', fontFamily:'inherit', display:'flex', alignItems:'center', justifyContent:'center',
     }}
@@ -247,9 +247,9 @@ function PagBtn({ onClick, disabled, label }) {
 }
 
 const inputSt = {
-  padding:'7px 12px', background:'rgba(27,75,154,0.08)',
+  padding:'7px 12px', background:'var(--bg-input)',
   border:'1px solid rgba(44,123,229,0.2)', borderRadius:'8px',
-  color:'#e2e8f0', fontFamily:'inherit', fontSize:'12.5px',
+  color:'var(--tx-sub)', fontFamily:'inherit', fontSize:'12.5px',
   outline:'none', transition:'border-color 0.2s',
 };
 

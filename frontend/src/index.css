@@ -1,111 +1,108 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+/* ── Profiling.ai — Design tokens ──────────────────────────────────────────── */
+:root,
+[data-theme="dark"] {
+  /* Backgrounds */
+  --bg:              #04091A;
+  --bg-alt:          #060E22;
+  --bg-card:         rgba(6,14,36,0.88);
+  --bg-card-solid:   rgba(6,14,36,0.9);
+  --bg-nav:          rgba(4,9,26,0.88);
+  --bg-tooltip:      rgba(4,9,26,0.97);
+  --bg-input:        rgba(27,75,154,0.08);
+  --bg-input-faint:  rgba(27,75,154,0.04);
+  --bg-table-alt:    rgba(27,75,154,0.03);
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+  /* Text */
+  --tx:              #f0f4ff;
+  --tx-sub:          #e2e8f0;
+  --tx-muted:        #94a3b8;
+  --tx-dim:          #607CA8;
+  --tx-faint:        #4A6A96;
+  --tx-ghost:        #2E4A72;
+  --tx-ghost-deep:   #162140;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Borders */
+  --border-nav:      rgba(44,123,229,0.15);
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  /* Misc */
+  --shadow:          0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(27,75,154,0.08);
+  --shadow-card:     0 4px 40px rgba(0,0,0,0.4), inset 0 1px 0 rgba(27,75,154,0.08);
+  --shadow-heavy:    0 8px 48px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  --scroll-thumb:    #0E1F3E;
+  --placeholder:     #2E4A72;
+  --select-bg:       #060E22;
+  --select-color:    #e2e8f0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+[data-theme="light"] {
+  --bg:              #EEF2FF;
+  --bg-alt:          #F4F7FF;
+  --bg-card:         rgba(255,255,255,0.95);
+  --bg-card-solid:   rgba(255,255,255,0.98);
+  --bg-nav:          rgba(240,244,255,0.92);
+  --bg-tooltip:      rgba(248,250,255,0.98);
+  --bg-input:        rgba(44,123,229,0.06);
+  --bg-input-faint:  rgba(44,123,229,0.03);
+  --bg-table-alt:    rgba(44,123,229,0.02);
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+  --tx:              #0D1A2E;
+  --tx-sub:          #1E3050;
+  --tx-muted:        #4A5F7A;
+  --tx-dim:          #5A7295;
+  --tx-faint:        #7090B8;
+  --tx-ghost:        #90A8C8;
+  --tx-ghost-deep:   #B8CCE0;
+
+  --border-nav:      rgba(44,123,229,0.2);
+
+  --shadow:          0 4px 32px rgba(44,123,229,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+  --shadow-card:     0 4px 40px rgba(44,123,229,0.1), inset 0 1px 0 rgba(255,255,255,0.8);
+  --shadow-heavy:    0 8px 48px rgba(44,123,229,0.14), inset 0 1px 0 rgba(255,255,255,0.9);
+  --scroll-thumb:    #C0D0E8;
+  --placeholder:     #90A8C8;
+  --select-bg:       #F4F7FF;
+  --select-color:    #1E3050;
 }
+
+/* ── Resets ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-  margin: 0;
+  background: var(--bg);
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Theme transition ────────────────────────────────────────────────────────
+   Specificity 0,0,1,1 — lower than inline styles (1,0,0,0), so any element
+   with an explicit inline transition: all 0.2s keeps its own rule.
+   Elements WITHOUT an inline transition get a smooth 0.25s theme crossfade.
+─────────────────────────────────────────────────────────────────────────── */
+[data-theme] * {
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-height: 100vh;
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tx-ghost); }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
+/* ── Select options ─────────────────────────────────────────────────────────── */
+select option { background: var(--select-bg); color: var(--select-color); }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
-}
+/* ── Input placeholders ─────────────────────────────────────────────────────── */
+input::placeholder  { color: var(--placeholder); }
+textarea::placeholder { color: var(--placeholder); }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
-}
+/* ── Animations ─────────────────────────────────────────────────────────────── */
+@keyframes fadeSlideUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes spin        { to   { transform:rotate(360deg); } }
+@keyframes pulse       { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+@keyframes dropIn      { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+@keyframes toastIn     { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }

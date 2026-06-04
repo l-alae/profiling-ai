@@ -4,6 +4,8 @@ import AdminImport   from './components/AdminImport';
 import Dashboard     from './components/Dashboard';
 import ClusterDetail from './components/ClusterDetail';
 import ProfilePage   from './components/ProfilePage';
+import HistoryPanel  from './components/HistoryPanel';
+import { ThemeProvider, useTheme } from './ThemeContext';
 import { getStoredAuth, verifyToken, logout } from './api';
 
 // ── ErrorBoundary ─────────────────────────────────────────────────────────────
@@ -105,10 +107,26 @@ function ProfileMenu({ user, onLogout, onProfile }) {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// APP
-// ─────────────────────────────────────────────────────────────────────────────
-function App() {
+
+function ThemeToggle() {
+  const { isDark, toggle } = useTheme();
+  return (
+    <button onClick={toggle} title={isDark ? 'Passer en mode clair' : 'Passer en mode sombre'} style={{
+      width: '34px', height: '34px', borderRadius: '9px',
+      background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(44,123,229,0.1)',
+      border: isDark ? '1px solid rgba(255,255,255,0.12)' : '1px solid rgba(44,123,229,0.2)',
+      cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center',
+      fontSize: '15px', transition: 'all 0.2s', flexShrink: 0,
+    }}
+      onMouseEnter={e => e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(44,123,229,0.18)'}
+      onMouseLeave={e => e.currentTarget.style.background = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(44,123,229,0.1)'}
+    >
+      {isDark ? '☀️' : '🌙'}
+    </button>
+  );
+}
+
+function AppInner() {
   const [page,         setPage]         = useState('home');
   const [isLoggedIn,   setIsLoggedIn]   = useState(false);
   const [user,         setUser]         = useState(null);
@@ -142,19 +160,18 @@ function App() {
   const handleDataReady = (columns, rows) => setImportedData({ columns, rows });
 
   if (authChecking) return (
-    <div style={{ minHeight:'100vh', background:'linear-gradient(135deg,#04091A,#060E22)', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:'16px', fontFamily:"'DM Sans','Segoe UI',sans-serif" }}>
+    <div style={{ minHeight:'100vh', background:'var(--bg)', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:'16px', fontFamily:"'DM Sans','Segoe UI',sans-serif" }}>
       <div style={{ width:'36px', height:'36px', border:'3px solid rgba(232,119,34,0.2)', borderTopColor:'#E87722', borderRadius:'50%', animation:'spin 0.8s linear infinite' }}/>
-      <p style={{ color:'#607CA8', fontSize:'13px' }}>Vérification de la session…</p>
-      <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
+      <p style={{ color:'var(--tx-dim)', fontSize:'13px' }}>Vérification de la session…</p>
     </div>
   );
 
-  const PAGE_LABELS = { home:'Accueil', import:'Import', dashboard:'Dashboard', pareto:'Pareto', profile:'Profil' };
-  const breadcrumb  = ['import','dashboard','pareto','profile'].slice(0, ['import','dashboard','pareto','profile'].indexOf(page)+1).filter(() => isLoggedIn);
+  const PAGE_LABELS = { home:'Accueil', import:'Import', dashboard:'Dashboard', pareto:'Pareto', history:'Historique', profile:'Profil' };
+  const breadcrumb  = ['import','dashboard','pareto','history','profile'].slice(0, ['import','dashboard','pareto','history','profile'].indexOf(page)+1).filter(() => isLoggedIn);
 
   return (
     <ErrorBoundary>
-      <div style={{ minHeight:'100vh', background:'linear-gradient(135deg,#04091A 0%,#060E22 50%,#04091A 100%)', fontFamily:"'DM Sans','Segoe UI',sans-serif" }}>
+      <div style={{ minHeight:'100vh', background:'linear-gradient(135deg,var(--bg) 0%,var(--bg-alt) 50%,var(--bg) 100%)', fontFamily:"'DM Sans','Segoe UI',sans-serif" }}>
 
         {/* Blobs */}
         <div style={{ position:'fixed', inset:0, pointerEvents:'none', overflow:'hidden', zIndex:0 }}>
@@ -170,18 +187,18 @@ function App() {
         )}
 
         {/* Navbar */}
-        <nav style={{ position:'sticky', top:0, zIndex:100, borderBottom:'1px solid rgba(44,123,229,0.15)', backdropFilter:'blur(20px)', background:'rgba(4,9,26,0.88)', padding:'0 40px', display:'flex', alignItems:'center', justifyContent:'space-between', height:'64px' }}>
+        <nav style={{ position:'sticky', top:0, zIndex:100, borderBottom:'1px solid var(--border-nav)', backdropFilter:'blur(20px)', background:'var(--bg-nav)', padding:'0 40px', display:'flex', alignItems:'center', justifyContent:'space-between', height:'64px' }}>
           <div style={{ display:'flex', alignItems:'center', gap:'12px' }}>
             <div onClick={() => setPage(isLoggedIn?'dashboard':'home')} style={{ display:'flex', alignItems:'center', gap:'10px', cursor:'pointer' }}>
               <div style={{ width:'32px', height:'32px', borderRadius:'8px', background:'linear-gradient(135deg,#E87722,#1B3568)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'14px', fontWeight:'800', color:'white', boxShadow:'0 0 20px rgba(232,119,34,0.35)' }}>P</div>
-              <span style={{ fontSize:'17px', fontWeight:'700', letterSpacing:'-0.3px', color:'#f0f4ff' }}>Profiling<span style={{ color:'#E87722', fontWeight:'900' }}>.</span>ai</span>
+              <span style={{ fontSize:'17px', fontWeight:'700', letterSpacing:'-0.3px', color:'var(--tx)' }}>Profiling<span style={{ color:'#E87722', fontWeight:'900' }}>.</span>ai</span>
             </div>
             {isLoggedIn && breadcrumb.length > 0 && (
               <div style={{ display:'flex', alignItems:'center', gap:'5px', marginLeft:'8px' }}>
                 {breadcrumb.map((p,i) => (
                   <span key={p} style={{ display:'flex', alignItems:'center', gap:'5px' }}>
-                    {i > 0 && <span style={{ color:'#162140', fontSize:'12px' }}>›</span>}
-                    <span onClick={() => setPage(p)} style={{ fontSize:'12px', color:p===page?'#FFA94D':'#2E4A72', cursor:p===page?'default':'pointer', fontWeight:p===page?'600':'400' }}>
+                    {i > 0 && <span style={{ color:'var(--tx-ghost-deep)', fontSize:'12px' }}>›</span>}
+                    <span onClick={() => setPage(p)} style={{ fontSize:'12px', color:p===page?'#FFA94D':'var(--tx-ghost)', cursor:p===page?'default':'pointer', fontWeight:p===page?'600':'400' }}>
                       {PAGE_LABELS[p]}
                     </span>
                   </span>
@@ -194,18 +211,19 @@ function App() {
             {!isLoggedIn && (
               <div style={{ display:'flex', alignItems:'center', gap:'7px' }}>
                 <div style={{ width:'7px', height:'7px', borderRadius:'50%', background:'#10b981', boxShadow:'0 0 8px #10b981', animation:'pulse 2s infinite' }}/>
-                <span style={{ fontSize:'11px', color:'#607CA8', letterSpacing:'0.5px' }}>SYSTÈME ACTIF</span>
+                <span style={{ fontSize:'11px', color:'var(--tx-dim)', letterSpacing:'0.5px' }}>SYSTÈME ACTIF</span>
               </div>
             )}
             {isLoggedIn && (
               <div style={{ display:'flex', gap:'3px' }}>
-                {[{id:'dashboard',label:'Dashboard',icon:'📊'},{id:'import',label:'Import',icon:'📥'},{id:'pareto',label:'Pareto',icon:'📈'}].map(tab => (
-                  <button key={tab.id} onClick={() => setPage(tab.id)} style={{ padding:'6px 11px', background:page===tab.id?'rgba(232,119,34,0.12)':'transparent', border:page===tab.id?'1px solid rgba(232,119,34,0.4)':'1px solid transparent', borderRadius:'8px', color:page===tab.id?'#FFA94D':'#4A6A96', fontFamily:'inherit', fontSize:'12px', fontWeight:page===tab.id?'600':'400', cursor:'pointer', transition:'all 0.2s', display:'flex', alignItems:'center', gap:'5px' }}>
+                {[{id:'dashboard',label:'Dashboard',icon:'📊'},{id:'import',label:'Import',icon:'📥'},{id:'pareto',label:'Pareto',icon:'📈'},{id:'history',label:'Historique',icon:'🕘'}].map(tab => (
+                  <button key={tab.id} onClick={() => setPage(tab.id)} style={{ padding:'6px 11px', background:page===tab.id?'rgba(232,119,34,0.12)':'transparent', border:page===tab.id?'1px solid rgba(232,119,34,0.4)':'1px solid transparent', borderRadius:'8px', color:page===tab.id?'#FFA94D':'var(--tx-faint)', fontFamily:'inherit', fontSize:'12px', fontWeight:page===tab.id?'600':'400', cursor:'pointer', transition:'all 0.2s', display:'flex', alignItems:'center', gap:'5px' }}>
                     <span>{tab.icon}</span>{tab.label}
                   </button>
                 ))}
               </div>
             )}
+            <ThemeToggle />
             {isLoggedIn && user && (
               <ProfileMenu user={user} onLogout={handleLogout} onProfile={() => setPage('profile')}/>
             )}
@@ -218,24 +236,23 @@ function App() {
           {page==='import'    && <AdminImport onImportComplete={() => setPage('dashboard')} onDataReady={handleDataReady}/>}
           {page==='dashboard' && <Dashboard onNavigatePareto={() => setPage('pareto')} importedColumns={importedData.columns} importedRows={importedData.rows}/>}
           {page==='pareto'    && <ClusterDetail onBack={() => setPage('dashboard')}/>}
+          {page==='history'   && <HistoryPanel onActivate={() => setPage('dashboard')} onGoToDashboard={() => setPage('dashboard')}/>}
           {page==='profile'   && <ProfilePage user={user}/>}
         </main>
 
         <style>{`
           @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap');
-          *{box-sizing:border-box;margin:0;padding:0}
-          body{background:#04091A}
-          @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-          @keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes toastIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-          @keyframes spin{to{transform:rotate(360deg)}}
-          ::-webkit-scrollbar{width:6px}
-          ::-webkit-scrollbar-track{background:#04091A}
-          ::-webkit-scrollbar-thumb{background:#0E1F3E;border-radius:3px}
-          ::-webkit-scrollbar-thumb:hover{background:#1B3568}
         `}</style>
       </div>
     </ErrorBoundary>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppInner />
+    </ThemeProvider>
   );
 }
 

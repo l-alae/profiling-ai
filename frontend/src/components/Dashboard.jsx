@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+﻿import { useEffect, useState, useRef } from 'react';
 import api from '../api';
 import {
   PieChart, Pie, Cell, Tooltip, Legend, ResponsiveContainer,
@@ -13,11 +13,11 @@ const PALETTE = ['#E87722','#2C7BE5','#10b981','#f59e0b','#ef4444','#1B4B9A','#E
 const getColor = i => PALETTE[i % PALETTE.length];
 
 const glass = {
-  background: 'rgba(6,14,36,0.88)',
+  background: 'var(--bg-card)',
   border: '1px solid rgba(44,123,229,0.15)',
   borderRadius: '16px',
   backdropFilter: 'blur(12px)',
-  boxShadow: '0 4px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(27,75,154,0.08)',
+  boxShadow: 'var(--shadow)',
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -117,9 +117,9 @@ function EditableLabel({ value, labelKey, editMode, onSave, style = {}, inputSty
 const DarkTooltip = ({ active, payload, label }) => {
   if (!active || !payload?.length) return null;
   return (
-    <div style={{ background:'rgba(4,9,26,0.97)', border:'1px solid rgba(232,119,34,0.25)', borderRadius:'10px', padding:'10px 14px', fontSize:'12px', color:'#e2e8f0', boxShadow:'0 8px 24px rgba(0,0,0,0.5)' }}>
+    <div style={{ background:'var(--bg-tooltip)', border:'1px solid rgba(232,119,34,0.25)', borderRadius:'10px', padding:'10px 14px', fontSize:'12px', color:'var(--tx-sub)', boxShadow:'0 8px 24px rgba(0,0,0,0.5)' }}>
       {label && <p style={{ color:'#FFA94D', fontWeight:'600', marginBottom:'4px' }}>{label}</p>}
-      {payload.map((p,i) => <p key={i} style={{ color:p.color||'#94a3b8' }}>{p.name} : <strong>{typeof p.value==='number'?fmtNum(p.value):p.value}</strong></p>)}
+      {payload.map((p,i) => <p key={i} style={{ color:p.color||'var(--tx-muted)' }}>{p.name} : <strong>{typeof p.value==='number'?fmtNum(p.value):p.value}</strong></p>)}
     </div>
   );
 };
@@ -130,15 +130,15 @@ function KpiCard({ labelKey, value, rawValue, unit, unitKey, icon, color, delay,
     <div style={{ ...glass, padding:'20px 22px', flex:1, minWidth:'140px', animation:`fadeSlideUp 0.5s ${delay}s ease both`, borderLeft:`3px solid ${color}` }}>
       <div style={{ display:'flex', alignItems:'center', justifyContent:'space-between', marginBottom:'10px' }}>
         <EditableLabel value={labels[labelKey]} labelKey={labelKey} editMode={editMode} onSave={onSave}
-          style={{ fontSize:'10px', fontWeight:'600', color:'#607CA8', textTransform:'uppercase', letterSpacing:'0.7px' }}
+          style={{ fontSize:'10px', fontWeight:'600', color:'var(--tx-dim)', textTransform:'uppercase', letterSpacing:'0.7px' }}
         />
         <span style={{ fontSize:'15px', width:'30px', height:'30px', borderRadius:'7px', background:`${color}18`, display:'flex', alignItems:'center', justifyContent:'center' }}>{icon}</span>
       </div>
-      <p style={{ fontSize:'22px', fontWeight:'800', color:'#f0f4ff', letterSpacing:'-0.8px', lineHeight:1 }} title={rawValue?.toLocaleString('fr-FR')}>
+      <p style={{ fontSize:'22px', fontWeight:'800', color:'var(--tx)', letterSpacing:'-0.8px', lineHeight:1 }} title={rawValue?.toLocaleString('fr-FR')}>
         {value}
       </p>
       <EditableLabel value={labels[unitKey]} labelKey={unitKey} editMode={editMode} onSave={onSave}
-        style={{ fontSize:'10px', color:'#607CA8', marginTop:'3px' }}
+        style={{ fontSize:'10px', color:'var(--tx-dim)', marginTop:'3px' }}
       />
     </div>
   );
@@ -163,10 +163,10 @@ function SegmentDistribution({ segments, colorMap }) {
             <div style={{ display:'flex', justifyContent:'space-between', marginBottom:'4px' }}>
               <div style={{ display:'flex', alignItems:'center', gap:'7px' }}>
                 <span style={{ width:'8px', height:'8px', borderRadius:'50%', background:color, flexShrink:0 }}/>
-                <span style={{ fontSize:'12.5px', color:'#e2e8f0', fontWeight:'500' }}>{s.name}</span>
+                <span style={{ fontSize:'12.5px', color:'var(--tx-sub)', fontWeight:'500' }}>{s.name}</span>
               </div>
               <div style={{ display:'flex', gap:'10px' }}>
-                <span style={{ fontSize:'11.5px', color:'#607CA8', fontFamily:"'DM Mono',monospace" }}>{fmtNum(s.count)}</span>
+                <span style={{ fontSize:'11.5px', color:'var(--tx-dim)', fontFamily:"'DM Mono',monospace" }}>{fmtNum(s.count)}</span>
                 <span style={{ fontSize:'11.5px', color, fontWeight:'700', minWidth:'38px', textAlign:'right' }}>{s.pct}%</span>
               </div>
             </div>
@@ -184,11 +184,11 @@ function SegmentDistribution({ segments, colorMap }) {
 function Dropdown({ value, onChange, options, label }) {
   return (
     <div style={{ display:'flex', alignItems:'center', gap:'8px' }}>
-      {label && <span style={{ fontSize:'11px', color:'#607CA8', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px', whiteSpace:'nowrap' }}>{label}</span>}
+      {label && <span style={{ fontSize:'11px', color:'var(--tx-dim)', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px', whiteSpace:'nowrap' }}>{label}</span>}
       <select value={value} onChange={e => onChange(e.target.value)} style={{
-        padding:'7px 28px 7px 12px', background:'rgba(27,75,154,0.08)',
+        padding:'7px 28px 7px 12px', background:'var(--bg-input)',
         border:'1px solid rgba(44,123,229,0.25)', borderRadius:'8px',
-        color:'#e2e8f0', fontFamily:'inherit', fontSize:'12.5px',
+        color:'var(--tx-sub)', fontFamily:'inherit', fontSize:'12.5px',
         outline:'none', cursor:'pointer', appearance:'none',
         backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23607CA8'/%3E%3C/svg%3E")`,
         backgroundRepeat:'no-repeat', backgroundPosition:'right 9px center',
@@ -204,10 +204,10 @@ function SectionTitle({ labelKey, subKey, sub, labels, editMode, onSave }) {
   return (
     <div style={{ marginBottom:'2px' }}>
       <EditableLabel value={labels[labelKey]} labelKey={labelKey} editMode={editMode} onSave={onSave}
-        style={{ fontSize:'13px', fontWeight:'700', color:'#e2e8f0', display:'block' }}
+        style={{ fontSize:'13px', fontWeight:'700', color:'var(--tx-sub)', display:'block' }}
       />
       {sub !== undefined && (
-        <p style={{ fontSize:'11px', color:'#607CA8', marginTop:'2px' }}>{sub}</p>
+        <p style={{ fontSize:'11px', color:'var(--tx-dim)', marginTop:'2px' }}>{sub}</p>
       )}
     </div>
   );
@@ -233,13 +233,13 @@ function BubbleChart({ scatter, colorMap, detected, xAxis }) {
       <ScatterChart margin={{ top:20, right:30, bottom:40, left:20 }}>
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(44,123,229,0.06)" />
         <XAxis type="number" dataKey="x" name={xKey}
-          label={{ value:xKey, position:'insideBottom', offset:-14, fill:'#607CA8', fontSize:11 }}
-          tick={{ fill:'#607CA8', fontSize:10 }}
+          label={{ value:xKey, position:'insideBottom', offset:-14, fill:'var(--tx-dim)', fontSize:11 }}
+          tick={{ fill:'var(--tx-dim)', fontSize:10 }}
           tickFormatter={v => fmtNum(v)}
         />
         <YAxis type="number" dataKey="y" name={detected.amount}
-          label={{ value:`${detected.amount} (MAD)`, angle:-90, position:'insideLeft', offset:10, fill:'#607CA8', fontSize:11 }}
-          tick={{ fill:'#607CA8', fontSize:10 }}
+          label={{ value:`${detected.amount} (MAD)`, angle:-90, position:'insideLeft', offset:10, fill:'var(--tx-dim)', fontSize:11 }}
+          tick={{ fill:'var(--tx-dim)', fontSize:10 }}
           tickFormatter={v => fmtNum(v)}
         />
         <ZAxis type="number" dataKey="bSize" range={[30, 400]} />
@@ -249,11 +249,11 @@ function BubbleChart({ scatter, colorMap, detected, xAxis }) {
             const d = payload[0]?.payload;
             const color = colorMap[d?.segment] || '#E87722';
             return (
-              <div style={{ background:'rgba(4,9,26,0.97)', border:`1px solid ${color}40`, borderRadius:'10px', padding:'10px 14px', fontSize:'11.5px', color:'#e2e8f0', boxShadow:'0 8px 24px rgba(0,0,0,0.5)' }}>
+              <div style={{ background:'var(--bg-tooltip)', border:`1px solid ${color}40`, borderRadius:'10px', padding:'10px 14px', fontSize:'11.5px', color:'var(--tx-sub)', boxShadow:'0 8px 24px rgba(0,0,0,0.5)' }}>
                 <p style={{ color, fontWeight:'700', marginBottom:'6px', fontSize:'12px' }}>{d?.segment}</p>
-                <p style={{ color:'#94a3b8' }}>{xKey} : <strong style={{ color:'#e2e8f0' }}>{fmtNum(d?.x)}</strong></p>
-                <p style={{ color:'#94a3b8' }}>Montant : <strong style={{ color:'#FFA94D' }}>{fmtNum(d?.y)} MAD</strong></p>
-                {detected.frequency && <p style={{ color:'#94a3b8' }}>Fréquence : <strong style={{ color:'#e2e8f0' }}>{d?.z}</strong></p>}
+                <p style={{ color:'var(--tx-muted)' }}>{xKey} : <strong style={{ color:'var(--tx-sub)' }}>{fmtNum(d?.x)}</strong></p>
+                <p style={{ color:'var(--tx-muted)' }}>Montant : <strong style={{ color:'#FFA94D' }}>{fmtNum(d?.y)} MAD</strong></p>
+                {detected.frequency && <p style={{ color:'var(--tx-muted)' }}>Fréquence : <strong style={{ color:'var(--tx-sub)' }}>{d?.z}</strong></p>}
               </div>
             );
           }}
@@ -262,7 +262,7 @@ function BubbleChart({ scatter, colorMap, detected, xAxis }) {
           const color = colorMap[seg] || getColor(i);
           return <Scatter key={seg} name={seg} data={pts} fill={color} fillOpacity={0.55} stroke={color} strokeWidth={1} strokeOpacity={0.8} />;
         })}
-        <Legend formatter={v => <span style={{ fontSize:'11px', color:'#94a3b8' }}>{v}</span>} iconType="circle" iconSize={10} />
+        <Legend formatter={v => <span style={{ fontSize:'11px', color:'var(--tx-muted)' }}>{v}</span>} iconType="circle" iconSize={10} />
       </ScatterChart>
     </ResponsiveContainer>
   );
@@ -307,12 +307,12 @@ function Scatter3D({ scatter, colorMap, detected, xAxis }) {
     const layout = {
       paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
       scene:{
-        xaxis:{ title:{ text:xKey||'X', font:{ color:'#607CA8', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'#607CA8', size:9 } },
-        yaxis:{ title:{ text:detected.amount||'Montant', font:{ color:'#607CA8', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'#607CA8', size:9 } },
-        zaxis:{ title:{ text:detected.frequency||'Fréquence', font:{ color:'#607CA8', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'#607CA8', size:9 } },
-        bgcolor:'rgba(4,9,26,0.6)',
+        xaxis:{ title:{ text:xKey||'X', font:{ color:'var(--tx-dim)', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'var(--tx-dim)', size:9 } },
+        yaxis:{ title:{ text:detected.amount||'Montant', font:{ color:'var(--tx-dim)', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'var(--tx-dim)', size:9 } },
+        zaxis:{ title:{ text:detected.frequency||'Fréquence', font:{ color:'var(--tx-dim)', size:10 } }, gridcolor:'rgba(44,123,229,0.08)', tickfont:{ color:'var(--tx-dim)', size:9 } },
+        bgcolor: document.documentElement.getAttribute('data-theme') === 'light' ? 'rgba(240,244,255,0.6)' : 'rgba(4,9,26,0.6)',
       },
-      legend:{ font:{ color:'#94a3b8', size:11 }, bgcolor:'rgba(0,0,0,0)', bordercolor:'rgba(44,123,229,0.2)', borderwidth:1 },
+      legend:{ font:{ color:'var(--tx-muted)', size:11 }, bgcolor:'rgba(0,0,0,0)', bordercolor:'rgba(44,123,229,0.2)', borderwidth:1 },
       margin:{ l:0, r:0, t:10, b:0 },
     };
     window.Plotly.react(ref.current, traces, layout, { responsive:true, displayModeBar:false });
@@ -322,7 +322,7 @@ function Scatter3D({ scatter, colorMap, detected, xAxis }) {
   if (!ready && !window.Plotly) return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'center', height:'300px', gap:'12px' }}>
       <div style={{ width:'24px', height:'24px', border:'2px solid rgba(232,119,34,0.2)', borderTopColor:'#E87722', borderRadius:'50%', animation:'spin 0.8s linear infinite' }}/>
-      <span style={{ color:'#607CA8', fontSize:'12px' }}>Chargement moteur 3D…</span>
+      <span style={{ color:'var(--tx-dim)', fontSize:'12px' }}>Chargement moteur 3D…</span>
     </div>
   );
   return <div ref={ref} style={{ width:'100%', height:'360px' }}/>;
@@ -365,8 +365,8 @@ function AdminLabelPanel({ labels, onSave, onReset, onClose }) {
         {/* Header */}
         <div style={{ padding:'20px 24px 16px', borderBottom:'1px solid rgba(44,123,229,0.12)', display:'flex', alignItems:'center', justifyContent:'space-between', flexShrink:0 }}>
           <div>
-            <h3 style={{ fontSize:'16px', fontWeight:'700', color:'#f0f4ff', marginBottom:'3px' }}>⚙️ Personnalisation des labels</h3>
-            <p style={{ fontSize:'11.5px', color:'#607CA8' }}>Modifiez les noms des indicateurs et titres des graphiques</p>
+            <h3 style={{ fontSize:'16px', fontWeight:'700', color:'var(--tx)', marginBottom:'3px' }}>⚙️ Personnalisation des labels</h3>
+            <p style={{ fontSize:'11.5px', color:'var(--tx-dim)' }}>Modifiez les noms des indicateurs et titres des graphiques</p>
           </div>
           <div style={{ display:'flex', gap:'8px' }}>
             <button onClick={onReset} style={{ padding:'7px 14px', background:'rgba(239,68,68,0.08)', border:'1px solid rgba(239,68,68,0.2)', borderRadius:'8px', color:'#fca5a5', fontFamily:'inherit', fontSize:'12px', cursor:'pointer', transition:'all 0.2s' }}
@@ -383,21 +383,21 @@ function AdminLabelPanel({ labels, onSave, onReset, onClose }) {
         <div style={{ overflowY:'auto', padding:'20px 24px', flex:1 }}>
           {groups.map(group => (
             <div key={group.title} style={{ marginBottom:'24px' }}>
-              <p style={{ fontSize:'11px', fontWeight:'600', color:'#607CA8', textTransform:'uppercase', letterSpacing:'0.8px', marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(44,123,229,0.08)' }}>
+              <p style={{ fontSize:'11px', fontWeight:'600', color:'var(--tx-dim)', textTransform:'uppercase', letterSpacing:'0.8px', marginBottom:'12px', paddingBottom:'8px', borderBottom:'1px solid rgba(44,123,229,0.08)' }}>
                 {group.title}
               </p>
               <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:'10px' }}>
                 {group.keys.map(({ key, label }) => (
                   <div key={key}>
-                    <p style={{ fontSize:'10.5px', color:'#4A6A96', marginBottom:'4px' }}>{label}</p>
+                    <p style={{ fontSize:'10.5px', color:'var(--tx-faint)', marginBottom:'4px' }}>{label}</p>
                     <input
                       value={labels[key] || ''}
                       onChange={e => onSave(key, e.target.value)}
                       style={{
                         width:'100%', padding:'8px 11px',
-                        background:'rgba(27,75,154,0.08)',
+                        background:'var(--bg-input)',
                         border:'1px solid rgba(44,123,229,0.2)',
-                        borderRadius:'7px', color:'#e2e8f0',
+                        borderRadius:'7px', color:'var(--tx-sub)',
                         fontFamily:'inherit', fontSize:'12.5px',
                         outline:'none', boxSizing:'border-box', transition:'border-color 0.2s',
                       }}
@@ -412,7 +412,7 @@ function AdminLabelPanel({ labels, onSave, onReset, onClose }) {
         </div>
 
         <div style={{ padding:'12px 24px', borderTop:'1px solid rgba(44,123,229,0.1)', flexShrink:0 }}>
-          <p style={{ fontSize:'11px', color:'#2E4A72' }}>💡 Les modifications sont sauvegardées automatiquement dans votre navigateur.</p>
+          <p style={{ fontSize:'11px', color:'var(--tx-ghost)' }}>💡 Les modifications sont sauvegardées automatiquement dans votre navigateur.</p>
         </div>
       </div>
     </div>
@@ -469,7 +469,7 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
   if (loading) return (
     <div style={{ display:'flex', alignItems:'center', justifyContent:'center', minHeight:'60vh', flexDirection:'column', gap:'16px' }}>
       <div style={{ width:'40px', height:'40px', border:'3px solid rgba(232,119,34,0.2)', borderTopColor:'#E87722', borderRadius:'50%', animation:'spin 0.8s linear infinite' }}/>
-      <p style={{ color:'#607CA8', fontSize:'13px' }}>Chargement des analytics…</p>
+      <p style={{ color:'var(--tx-dim)', fontSize:'13px' }}>Chargement des analytics…</p>
     </div>
   );
 
@@ -482,10 +482,10 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
           {reason === 'no_segment' ? '🏷️' : '📂'}
         </div>
         <div>
-          <h2 style={{ fontSize:'18px', fontWeight:'700', color:'#f0f4ff', marginBottom:'8px' }}>
+          <h2 style={{ fontSize:'18px', fontWeight:'700', color:'var(--tx)', marginBottom:'8px' }}>
             {reason === 'no_segment' ? 'Colonne de segments introuvable' : 'Aucune donnée disponible'}
           </h2>
-          <p style={{ fontSize:'13px', color:'#607CA8', maxWidth:'480px', lineHeight:'1.7', margin:'0 auto' }}>
+          <p style={{ fontSize:'13px', color:'var(--tx-dim)', maxWidth:'480px', lineHeight:'1.7', margin:'0 auto' }}>
             {reason === 'no_segment'
               ? <>Les données sont chargées ({cols.length} colonnes). Cliquez sur une colonne pour l'utiliser comme segment.</>
               : <>Placez un fichier dans <code style={{ color:'#FFA94D', fontFamily:'monospace', background:'rgba(232,119,34,0.08)', padding:'1px 7px', borderRadius:'4px' }}>backend/data/</code></>
@@ -493,14 +493,14 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
           </p>
         </div>
         {reason === 'no_segment' && cols.length > 0 && (
-          <div style={{ padding:'14px 20px', background:'rgba(27,75,154,0.06)', border:'1px solid rgba(44,123,229,0.15)', borderRadius:'10px', maxWidth:'420px', width:'100%' }}>
-            <p style={{ fontSize:'11px', color:'#607CA8', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.6px', marginBottom:'10px' }}>Colonnes disponibles</p>
+          <div style={{ padding:'14px 20px', background:'var(--bg-input-faint)', border:'1px solid rgba(44,123,229,0.15)', borderRadius:'10px', maxWidth:'420px', width:'100%' }}>
+            <p style={{ fontSize:'11px', color:'var(--tx-dim)', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.6px', marginBottom:'10px' }}>Colonnes disponibles</p>
             <div style={{ display:'flex', flexWrap:'wrap', gap:'6px' }}>
               {cols.map(col => (
                 <button key={col} onClick={() => handleQuickSegment(col)}
-                  style={{ padding:'5px 12px', borderRadius:'7px', background:'rgba(44,123,229,0.08)', border:'1px solid rgba(44,123,229,0.15)', color:'#94a3b8', fontFamily:'monospace', fontSize:'11.5px', cursor:'pointer' }}
+                  style={{ padding:'5px 12px', borderRadius:'7px', background:'rgba(44,123,229,0.08)', border:'1px solid rgba(44,123,229,0.15)', color:'var(--tx-muted)', fontFamily:'monospace', fontSize:'11.5px', cursor:'pointer' }}
                   onMouseEnter={e=>{ e.currentTarget.style.background='rgba(232,119,34,0.12)'; e.currentTarget.style.color='#FFA94D'; }}
-                  onMouseLeave={e=>{ e.currentTarget.style.background='rgba(44,123,229,0.08)'; e.currentTarget.style.color='#94a3b8'; }}
+                  onMouseLeave={e=>{ e.currentTarget.style.background='rgba(44,123,229,0.08)'; e.currentTarget.style.color='var(--tx-muted)'; }}
                 >{col}</button>
               ))}
             </div>
@@ -545,9 +545,14 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
         <div>
           <div style={{ display:'flex', alignItems:'center', gap:'10px', marginBottom:'4px' }}>
             <div style={{ width:'28px', height:'28px', borderRadius:'8px', background:'linear-gradient(135deg,#E87722,#D4620D)', display:'flex', alignItems:'center', justifyContent:'center', fontSize:'12px', fontWeight:'700', color:'white' }}>3</div>
-            <h2 style={{ fontSize:'20px', fontWeight:'800', color:'#f0f4ff', letterSpacing:'-0.5px' }}>Dashboard Global</h2>
+            <h2 style={{ fontSize:'20px', fontWeight:'800', color:'var(--tx)', letterSpacing:'-0.5px' }}>Dashboard Global</h2>
+            {data.activeRunName && (
+              <span style={{ fontSize:'11px', padding:'3px 10px', borderRadius:'20px', background:'rgba(232,119,34,0.1)', border:'1px solid rgba(232,119,34,0.25)', color:'#FFA94D', fontWeight:'600', maxWidth:'240px', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>
+                📂 {data.activeRunName}
+              </span>
+            )}
           </div>
-          <p style={{ fontSize:'12px', color:'#607CA8', marginLeft:'38px' }}>
+          <p style={{ fontSize:'12px', color:'var(--tx-dim)', marginLeft:'38px' }}>
             {fmtNum(kpis.totalClients)} clients · {kpis.segmentCount} segments
           </p>
         </div>
@@ -594,7 +599,7 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
                   {segments.map((s,i) => <Cell key={s.name} fill={getColor(i)} stroke="rgba(0,0,0,0.4)" strokeWidth={2}/>)}
                 </Pie>
                 <Tooltip content={<DarkTooltip/>}/>
-                <Legend formatter={v => <span style={{ fontSize:'11px', color:'#94a3b8' }}>{v}</span>} iconType="circle" iconSize={8}/>
+                <Legend formatter={v => <span style={{ fontSize:'11px', color:'var(--tx-muted)' }}>{v}</span>} iconType="circle" iconSize={8}/>
               </PieChart>
             </ResponsiveContainer>
           </div>
@@ -617,8 +622,8 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
           <ResponsiveContainer width="100%" height={Math.max(180, segments.length*44)}>
             <BarChart data={sortedBars} layout="vertical" margin={{ left:8, right:24 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="rgba(44,123,229,0.06)" horizontal={false}/>
-              <XAxis type="number" tick={{ fill:'#607CA8', fontSize:10 }} tickFormatter={v => fmtNum(v)}/>
-              <YAxis type="category" dataKey="name" tick={{ fill:'#94a3b8', fontSize:11 }} width={86}/>
+              <XAxis type="number" tick={{ fill:'var(--tx-dim)', fontSize:10 }} tickFormatter={v => fmtNum(v)}/>
+              <YAxis type="category" dataKey="name" tick={{ fill:'var(--tx-muted)', fontSize:11 }} width={86}/>
               <Tooltip content={<DarkTooltip/>}/>
               <Bar dataKey={detected.amount?'totalAmount':'count'} name={detected.amount?'Montant (MAD)':'Clients'} radius={[0,6,6,0]}>
                 {sortedBars.map((s,i) => <Cell key={s.name} fill={colorMap[s.name]||getColor(i)}/>)}
@@ -634,18 +639,18 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
           <div style={{ display:'flex', alignItems:'flex-start', justifyContent:'space-between', marginBottom:'14px', flexWrap:'wrap', gap:'10px' }}>
             <div>
               <SectionTitle labelKey="chart_scatter" labels={labels} editMode={editMode} onSave={handleSaveLabel}/>
-              <p style={{ fontSize:'11px', color:'#607CA8', marginTop:'2px' }}>
+              <p style={{ fontSize:'11px', color:'var(--tx-dim)', marginTop:'2px' }}>
                 Y fixe = <strong style={{ color:'#FFA94D' }}>{detected.amount}</strong> · X = <strong style={{ color:'#2C7BE5' }}>{xAxis || detected.recency || '—'}</strong> · <strong style={{ color:'#10b981' }}>{fmtNum(scatter.length)}</strong> points
               </p>
             </div>
             <div style={{ display:'flex', gap:'10px', flexWrap:'wrap', alignItems:'center' }}>
               {xOptions.length > 0 && (
                 <div style={{ display:'flex', alignItems:'center', gap:'7px' }}>
-                  <span style={{ fontSize:'11px', color:'#607CA8', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px' }}>Axe X</span>
+                  <span style={{ fontSize:'11px', color:'var(--tx-dim)', fontWeight:'600', textTransform:'uppercase', letterSpacing:'0.5px' }}>Axe X</span>
                   <select value={xAxis || detected.recency || ''} onChange={e => setXAxis(e.target.value)} style={{
-                    padding:'7px 24px 7px 10px', background:'rgba(27,75,154,0.08)',
+                    padding:'7px 24px 7px 10px', background:'var(--bg-input)',
                     border:'1px solid rgba(44,123,229,0.25)', borderRadius:'8px',
-                    color:'#e2e8f0', fontFamily:'inherit', fontSize:'12.5px',
+                    color:'var(--tx-sub)', fontFamily:'inherit', fontSize:'12.5px',
                     outline:'none', cursor:'pointer', appearance:'none',
                     backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23607CA8'/%3E%3C/svg%3E")`,
                     backgroundRepeat:'no-repeat', backgroundPosition:'right 8px center',
@@ -694,7 +699,7 @@ function Dashboard({ onNavigatePareto, importedColumns=[], importedRows=[] }) {
       <style>{`
         @keyframes fadeSlideUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
         @keyframes spin{to{transform:rotate(360deg)}}
-        select option{background:#060E22;color:#e2e8f0}
+        select option{background:var(--bg-alt);color:var(--tx-sub)}
       `}</style>
     </div>
   );

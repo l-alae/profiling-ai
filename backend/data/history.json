@@ -1,0 +1,48 @@
+[
+  {
+    "id": "mpwli1sws5elh",
+    "name": "Clustering existant — Segment — 02 juin 2026",
+    "createdAt": "2026-06-02T12:10:00.224Z",
+    "config": {
+      "mode": "existing",
+      "segmentColumn": "Segment",
+      "features": [],
+      "n_clusters": 4
+    },
+    "summary": {
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null,
+      "cluster_names": [
+        "Hubs Stratégiques",
+        "Stations Standard",
+        "Points de Vente Légers",
+        "Stations Sous-Exploitées"
+      ]
+    },
+    "results": null
+  },
+  {
+    "id": "mpwkex6ung73o",
+    "name": "Clustering existant — Segment — 02 juin 2026",
+    "createdAt": "2026-06-02T11:39:34.662Z",
+    "config": {
+      "mode": "existing",
+      "segmentColumn": "Segment",
+      "features": [],
+      "n_clusters": 4
+    },
+    "summary": {
+      "silhouette": null,
+      "davies_bouldin": null,
+      "calinski_harabasz": null,
+      "cluster_names": [
+        "Hubs Stratégiques",
+        "Stations Standard",
+        "Points de Vente Légers",
+        "Stations Sous-Exploitées"
+      ]
+    },
+    "results": null
+  }
+]

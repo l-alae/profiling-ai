@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+﻿import { useEffect, useRef, useState, useCallback } from 'react';
 import api from '../api';
 
 const PALETTE = ['#E87722','#2C7BE5','#10b981','#f59e0b','#ef4444','#1B4B9A','#E84393','#14b8a6'];
@@ -17,12 +17,12 @@ export function detectLatLng(columns) {
 function ColSelect({ label, value, onChange, columns, color }) {
   return (
     <div style={{ display:'flex', flexDirection:'column', gap:'4px', flex:1, minWidth:'160px' }}>
-      <span style={{ fontSize:'10px', fontWeight:'600', color:'#607CA8', textTransform:'uppercase', letterSpacing:'0.6px' }}>{label}</span>
+      <span style={{ fontSize:'10px', fontWeight:'600', color:'var(--tx-dim)', textTransform:'uppercase', letterSpacing:'0.6px' }}>{label}</span>
       <select value={value||''} onChange={e => onChange(e.target.value||null)} style={{
         width:'100%', padding:'8px 28px 8px 10px',
         background: value ? 'rgba(27,75,154,0.1)' : 'rgba(239,68,68,0.06)',
         border:`1px solid ${value ? `${color}60` : 'rgba(239,68,68,0.3)'}`,
-        borderRadius:'8px', color:value?'#e2e8f0':'#fca5a5',
+        borderRadius:'8px', color:value?'var(--tx-sub)':'#fca5a5',
         fontFamily:'inherit', fontSize:'12.5px',
         outline:'none', cursor:'pointer', appearance:'none',
         backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23607CA8'/%3E%3C/svg%3E")`,
@@ -246,11 +246,11 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
         {/* Filtre segment */}
         {stats.segments.length > 0 && (
           <div style={{ flex:1, minWidth:'160px' }}>
-            <span style={{ fontSize:'10px', fontWeight:'600', color:'#607CA8', textTransform:'uppercase', letterSpacing:'0.6px', display:'block', marginBottom:'4px' }}>Segment</span>
+            <span style={{ fontSize:'10px', fontWeight:'600', color:'var(--tx-dim)', textTransform:'uppercase', letterSpacing:'0.6px', display:'block', marginBottom:'4px' }}>Segment</span>
             <select value={selSeg} onChange={e => setSelSeg(e.target.value)} style={{
               width:'100%', padding:'8px 28px 8px 10px',
-              background:'rgba(27,75,154,0.08)', border:'1px solid rgba(44,123,229,0.2)',
-              borderRadius:'8px', color:'#e2e8f0', fontFamily:'inherit', fontSize:'12.5px',
+              background:'var(--bg-input)', border:'1px solid rgba(44,123,229,0.2)',
+              borderRadius:'8px', color:'var(--tx-sub)', fontFamily:'inherit', fontSize:'12.5px',
               outline:'none', cursor:'pointer', appearance:'none',
               backgroundImage:`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23607CA8'/%3E%3C/svg%3E")`,
               backgroundRepeat:'no-repeat', backgroundPosition:'right 8px center',
@@ -263,8 +263,8 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
 
         {/* Stats */}
         {stats.total > 0 && (
-          <div style={{ padding:'6px 12px', background:'rgba(27,75,154,0.06)', border:'1px solid rgba(44,123,229,0.1)', borderRadius:'8px', alignSelf:'flex-end' }}>
-            <span style={{ fontSize:'11px', color:'#607CA8' }}>
+          <div style={{ padding:'6px 12px', background:'var(--bg-input-faint)', border:'1px solid rgba(44,123,229,0.1)', borderRadius:'8px', alignSelf:'flex-end' }}>
+            <span style={{ fontSize:'11px', color:'var(--tx-dim)' }}>
               <strong style={{ color:'#FFA94D' }}>{stats.total.toLocaleString('fr-FR')}</strong> pts
               {stats.shown < stats.total && <span> · {stats.shown.toLocaleString('fr-FR')} affichés</span>}
             </span>
@@ -276,7 +276,7 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
       {loading && (
         <div style={{ marginBottom:'8px' }}>
           <div style={{ display:'flex', justifyContent:'space-between', marginBottom:'4px' }}>
-            <span style={{ fontSize:'11px', color:'#607CA8' }}>Rendu en cours…</span>
+            <span style={{ fontSize:'11px', color:'var(--tx-dim)' }}>Rendu en cours…</span>
             <span style={{ fontSize:'11px', color:'#FFA94D', fontWeight:'600' }}>{progress}%</span>
           </div>
           <div style={{ height:'3px', background:'rgba(44,123,229,0.1)', borderRadius:'2px', overflow:'hidden' }}>
@@ -289,7 +289,7 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
       {noGeo && !loading && (
         <div style={{ padding:'14px', background:'rgba(239,68,68,0.06)', border:'1px solid rgba(239,68,68,0.15)', borderRadius:'9px', marginBottom:'10px', fontSize:'12.5px', color:'#fca5a5', textAlign:'center' }}>
           ⚠️ Aucun point géographique valide trouvé dans la zone Maroc.<br/>
-          <span style={{ fontSize:'11px', color:'#4A6A96' }}>Vérifiez que les colonnes lat/lng contiennent des coordonnées valides (lat: 19–37°N, lng: -18–0°E).</span>
+          <span style={{ fontSize:'11px', color:'var(--tx-faint)' }}>Vérifiez que les colonnes lat/lng contiennent des coordonnées valides (lat: 19–37°N, lng: -18–0°E).</span>
         </div>
       )}
 
@@ -298,7 +298,7 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
         {!mapReady && (
           <div style={{ position:'absolute', inset:0, background:'rgba(4,9,26,0.8)', display:'flex', flexDirection:'column', alignItems:'center', justifyContent:'center', gap:'12px', zIndex:500 }}>
             <div style={{ width:'32px', height:'32px', border:'3px solid rgba(232,119,34,0.2)', borderTopColor:'#E87722', borderRadius:'50%', animation:'spin 0.8s linear infinite' }}/>
-            <span style={{ fontSize:'12px', color:'#607CA8' }}>Chargement de la carte…</span>
+            <span style={{ fontSize:'12px', color:'var(--tx-dim)' }}>Chargement de la carte…</span>
           </div>
         )}
         {error && (
@@ -312,7 +312,7 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
       {/* ── Légende segments ──────────────────────────────────────────────── */}
       {stats.segments.length > 0 && (
         <div style={{ marginTop:'12px', padding:'12px 14px', background:'rgba(6,14,36,0.6)', border:'1px solid rgba(44,123,229,0.1)', borderRadius:'10px' }}>
-          <p style={{ fontSize:'10px', fontWeight:'600', color:'#607CA8', textTransform:'uppercase', letterSpacing:'0.7px', marginBottom:'8px' }}>Segments</p>
+          <p style={{ fontSize:'10px', fontWeight:'600', color:'var(--tx-dim)', textTransform:'uppercase', letterSpacing:'0.7px', marginBottom:'8px' }}>Segments</p>
           <div style={{ display:'flex', flexWrap:'wrap', gap:'7px' }}>
             {stats.segments.map((seg, i) => {
               const color = stats.segColors[seg] || getColor(i);
@@ -321,16 +321,16 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
                 <button key={seg} onClick={() => setSelSeg(active ? 'all' : seg)} style={{
                   display:'flex', alignItems:'center', gap:'7px', padding:'5px 13px',
                   borderRadius:'20px', border:`1px solid ${active ? `${color}60` : 'rgba(44,123,229,0.12)'}`,
-                  background: active ? `${color}18` : 'rgba(27,75,154,0.05)',
+                  background: active ? `${color}18` : 'var(--bg-input-faint)',
                   cursor:'pointer', fontFamily:'inherit', transition:'all 0.15s',
                 }}>
                   <span style={{ width:'9px', height:'9px', borderRadius:'50%', background:color, flexShrink:0, boxShadow:`0 0 5px ${color}` }}/>
-                  <span style={{ fontSize:'12px', color: active ? color : '#94a3b8', fontWeight: active ? '600' : '400' }}>{seg}</span>
+                  <span style={{ fontSize:'12px', color: active ? color : 'var(--tx-muted)', fontWeight: active ? '600' : '400' }}>{seg}</span>
                 </button>
               );
             })}
             {selSeg !== 'all' && (
-              <button onClick={() => setSelSeg('all')} style={{ padding:'5px 13px', borderRadius:'20px', background:'transparent', border:'1px solid rgba(44,123,229,0.1)', cursor:'pointer', fontFamily:'inherit', fontSize:'12px', color:'#4A6A96' }}>
+              <button onClick={() => setSelSeg('all')} style={{ padding:'5px 13px', borderRadius:'20px', background:'transparent', border:'1px solid rgba(44,123,229,0.1)', cursor:'pointer', fontFamily:'inherit', fontSize:'12px', color:'var(--tx-faint)' }}>
                 ✕ Voir tout
               </button>
             )}
@@ -340,13 +340,13 @@ function MapChart({ columns = [], segmentCol = '', latCol = null, lngCol = null 
 
       <style>{`
         @keyframes spin{to{transform:rotate(360deg)}}
-        .leaflet-container{background:#04091A !important}
+        .leaflet-container{background:var(--bg) !important}
         .leaflet-tile{filter:brightness(0.85) saturate(0.7)}
-        .leaflet-tooltip{background:rgba(4,9,26,0.95)!important;border:1px solid rgba(44,123,229,0.2)!important;border-radius:7px!important;color:#e2e8f0!important;box-shadow:0 4px 12px rgba(0,0,0,0.5)!important;padding:5px 9px!important}
-        .leaflet-control-zoom a{background:rgba(4,9,26,0.9)!important;color:#607CA8!important;border-color:rgba(44,123,229,0.2)!important}
-        .leaflet-control-zoom a:hover{background:rgba(27,75,154,0.3)!important;color:#e2e8f0!important}
+        .leaflet-tooltip{background:rgba(4,9,26,0.95)!important;border:1px solid rgba(44,123,229,0.2)!important;border-radius:7px!important;color:var(--tx-sub)!important;box-shadow:0 4px 12px rgba(0,0,0,0.5)!important;padding:5px 9px!important}
+        .leaflet-control-zoom a{background:rgba(4,9,26,0.9)!important;color:var(--tx-dim)!important;border-color:rgba(44,123,229,0.2)!important}
+        .leaflet-control-zoom a:hover{background:rgba(27,75,154,0.3)!important;color:var(--tx-sub)!important}
         .leaflet-control-attribution{display:none}
-        select option{background:#060E22;color:#e2e8f0}
+        select option{background:var(--bg-alt);color:var(--tx-sub)}
       `}</style>
     </div>
   );
